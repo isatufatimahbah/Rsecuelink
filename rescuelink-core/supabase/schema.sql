@@ -4,6 +4,9 @@ create table sos_alerts (
   id uuid default gen_random_uuid() primary key,
   latitude float not null,
   longitude float not null,
+  phone_numbers text[] default '{}',
+  emails text[] default '{}',
+  notification_targets jsonb default '{"channels":[],"phoneNumbers":[],"emails":[]}'::jsonb,
   status text default 'active' check (status in ('active', 'dispatched', 'resolved')),
   created_at timestamp with time zone default now()
 );
